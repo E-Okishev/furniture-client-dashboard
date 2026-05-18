@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет клиента — мебель на заказ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="auth-page" id="authPage">
+      <div class="auth-page__decor auth-page__decor--left"></div>
+      <div class="auth-page__decor auth-page__decor--right"></div>
+
+      <div class="auth-card">
+        <div class="brand brand--auth">
+          <div class="brand__logo">FM</div>
+          <div>
+            <p class="brand__name">Forma Mebel</p>
+            <p class="brand__caption">Индивидуальная мебель</p>
+          </div>
+        </div>
+
+        <div class="auth-card__content auth-card__content--minimal">
+          <h1 class="auth-card__heading">Личный кабинет клиента</h1>
+        </div>
+
+        <form class="auth-form" id="authForm">
+          <label class="field">
+            <span class="field__label">Логин</span>
+            <input class="field__input" type="text" value="client@example.ru" required />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Пароль</span>
+            <input class="field__input" type="password" value="123456" required />
+          </label>
+
+          <button class="button button--primary" type="submit">Войти в кабинет</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard is-hidden" id="dashboardPage">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__logo">FM</div>
+          <div>
+            <p class="brand__name">Forma Mebel</p>
+            <p class="brand__caption">Кабинет клиента</p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Главная навигация">
+          <button class="nav__button is-active" data-section="orders">Заказы</button>
+          <button class="nav__button" data-section="schedule">График платежей</button>
+          <button class="nav__button" data-section="documents">Документы</button>
+          <button class="nav__button" data-section="profile">Профиль</button>
+        </nav>
+
+        <button class="button button--logout" id="logoutButton">Выйти</button>
+      </aside>
+
+      <div class="dashboard__content">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="Открыть меню">☰</button>
+          <div>
+            <p class="topbar__hello">Здравствуйте, Анна</p>
+            <h2 class="topbar__title" id="pageTitle">Заказы</h2>
+          </div>
+          <div class="user-chip">
+            <span class="user-chip__avatar">АК</span>
+            <span class="user-chip__name">Анна Климова</span>
+          </div>
+        </header>
+
+        <section class="section is-active" id="orders">
+          <div class="panel">
+            <div class="panel__header">
+              <h3>Все заказы</h3>
+              <button class="button button--small">Задать вопрос менеджеру</button>
+            </div>
+            <div class="cards-list" id="ordersList"></div>
+          </div>
+        </section>
+
+        <section class="section" id="schedule">
+          <div class="panel">
+            <div class="panel__header">
+              <h3>График платежей</h3>
+              <span class="badge">Оплачено и предстоящие платежи</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Дата</th>
+                    <th>Номер заказа</th>
+                    <th>Сумма</th>
+                    <th>Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentPlanTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="documents">
+          <div class="panel">
+            <div class="panel__header">
+              <h3>Документы</h3>
+              <div class="tabs" role="tablist">
+                <button class="tabs__button is-active" data-doc-filter="all">Все</button>
+                <button class="tabs__button" data-doc-filter="todo">На подпись</button>
+                <button class="tabs__button" data-doc-filter="signed">Подписаны</button>
+              </div>
+            </div>
+            <div class="documents-grid" id="documentsGrid"></div>
+          </div>
+        </section>
+
+        <section class="section" id="profile">
+          <div class="profile-grid">
+            <article class="panel">
+              <h3>Контактные данные</h3>
+              <div class="info-list">
+                <p><span>Клиент</span><strong>Анна Климова</strong></p>
+                <p><span>Телефон</span><strong>+7 900 123-45-67</strong></p>
+                <p><span>Email</span><strong>client@example.ru</strong></p>
+                <p><span>Адрес объекта</span><strong>Киров, ул. Московская, 15</strong></p>
+              </div>
+            </article>
+            <article class="panel panel--accent">
+              <h3>Ваш менеджер</h3>
+              <div class="manager-card">
+                <div class="manager-card__avatar">МС</div>
+                <div>
+                  <strong>Мария Смирнова</strong>
+                  <p>Сопровождение заказа</p>
+                  <a href="tel:+79005551122">+7 900 555-11-22</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
